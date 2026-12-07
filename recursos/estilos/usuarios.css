@@ -11,11 +11,11 @@ main.cuerpo {
 
 .contenedor-tabla {
     background-color: rgba(43, 43, 43, 0.95); 
-    padding: 30px;
+    padding: 25px;
     border-radius: 10px;
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.5); 
-    width: 90%;
-    max-width: 1000px;
+    width: 95%;
+    max-width: 1200px;
     color: white;
     overflow-x: auto; 
 }
@@ -33,7 +33,7 @@ main.cuerpo {
 }
 
 .tabla-datos th, .tabla-datos td {
-    padding: 12px 15px;
+    padding: 10px 10px;
     text-align: left;
     border-bottom: 1px solid #555;
 }
@@ -69,7 +69,7 @@ main.cuerpo {
 }
 
 .btn-accion {
-    padding: 6px 12px;
+    padding: 6px 10px;
     border-radius: 5px;
     text-decoration: none;
     color: white;
@@ -77,6 +77,8 @@ main.cuerpo {
     font-weight: bold;
     transition: background 0.3s;
     display: inline-block;
+    cursor: pointer;
+    white-space: nowrap;
 }
 
 .btn-activar {
@@ -149,3 +151,35 @@ main.cuerpo {
     color: #0f5132;
     border: 1px solid #badbcc;
 }
+
+.acciones-botones {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.form-accion {
+    margin: 0;
+}
+
+.btn-hacer-admin {
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+}
+
+.btn-hacer-admin:hover {
+    background-color: #0b5ed7;
+}
+
+.btn-quitar-admin {
+    background-color: #6c757d;
+    color: #fff;
+    border: none;
+}
+
+.btn-quitar-admin:hover {
+    background-color: #5c636a;
+}
+

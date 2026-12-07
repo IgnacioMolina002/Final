@@ -56,6 +56,10 @@ $resultado = mysqli_stmt_get_result($stmt);
                         echo '<div class="alerta alerta-error">No puedes inactivar tu propia cuenta de administrador.</div>';
                     } elseif ($_GET['msg'] == 'estado_actualizado') {
                         echo '<div class="alerta alerta-exito">El estado del usuario se actualizó correctamente.</div>';
+                    } elseif ($_GET['msg'] == 'error_auto_rol') {
+                        echo '<div class="alerta alerta-error">No puedes modificar tu propio rol de administrador.</div>';
+                    } elseif ($_GET['msg'] == 'rol_actualizado') {
+                        echo '<div class="alerta alerta-exito">El rol del usuario se actualizó correctamente.</div>';
                     }
                 }
             ?>
@@ -74,40 +78,55 @@ $resultado = mysqli_stmt_get_result($stmt);
                 </thead>
                 <tbody>
                     <?php 
-                    while ($fila = mysqli_fetch_assoc($resultado)) {
-                        echo '<tr>';
-                        echo '<td>' . htmlspecialchars($fila['id_usuario']) . '</td>';
-                        echo '<td>' . htmlspecialchars($fila['nombre']) . '</td>';
-                        echo '<td>' . htmlspecialchars($fila['email']) . '</td>';
-                        echo '<td>' . htmlspecialchars($fila['fecha_registro']) . '</td>';
-                        echo '<td>';
-                        if ($fila['admin'] == 1) {
-                            echo 'Administrador';
-                        } else {
-                            echo 'Usuario';
+                        while ($fila = mysqli_fetch_assoc($resultado)) {
+                            echo '<tr>';
+                            echo '<td>' . htmlspecialchars($fila['id_usuario']) . '</td>';
+                            echo '<td>' . htmlspecialchars($fila['nombre']) . '</td>';
+                            echo '<td>' . htmlspecialchars($fila['email']) . '</td>';
+                            echo '<td>' . htmlspecialchars($fila['fecha_registro']) . '</td>';
+    
+                            echo '<td>';
+                            if ($fila['admin'] == 1) {
+                                echo 'Administrador';
+                            } else {
+                                echo 'Usuario';
+                            }
+                            echo '</td>';
+    
+                            echo '<td>';
+                            if ($fila['activo'] == 1) {
+                                echo '<span class="etiqueta-activo">Activo</span>';
+                            } else {
+                                echo '<span class="etiqueta-inactivo">Inactivo</span>';
+                            }
+                            echo '<td>';
+                            echo '<div class="acciones-botones">';
+
+                            echo '<form action="cambiarEstado.php" method="POST" class="form-accion">';
+                            echo '<input type="hidden" name="id" value="' . htmlspecialchars($fila['id_usuario']) . '">';
+                            if ($fila['activo'] == 1) {
+                                echo '<input type="hidden" name="estado" value="0">';
+                                echo '<button type="submit" class="btn-accion btn-inactivar">Inactivar</button>';
+                            } else {
+                                echo '<input type="hidden" name="estado" value="1">';
+                                echo '<button type="submit" class="btn-accion btn-activar">Activar</button>';
+                            }
+                            echo '</form>';
+
+                            echo '<form action="cambiarRol.php" method="POST" class="form-accion">';
+                            echo '<input type="hidden" name="id" value="' . htmlspecialchars($fila['id_usuario']) . '">';
+                            if ($fila['admin'] == 1) {
+                                echo '<input type="hidden" name="admin" value="0">';
+                                echo '<button type="submit" class="btn-accion btn-quitar-admin">Quitar Admin</button>';
+                            } else {
+                                echo '<input type="hidden" name="admin" value="1">';
+                                echo '<button type="submit" class="btn-accion btn-hacer-admin">Hacer Admin</button>';
+                            }
+                            echo '</form>';
+
+                            echo '</div>';
+                            echo '</td>';
                         }
-                        echo '</td>';
-                        echo '<td>';
-                        if ($fila['activo'] == 1) {
-                            echo '<span class="etiqueta-activo">Activo</span>';
-                        } else {
-                            echo '<span class="etiqueta-inactivo">Inactivo</span>';
-                        }
-                        echo '</td>';
-                        echo '<td>';
-                        echo '<form action="cambiarEstado.php" method="POST" style="margin: 0;">';
-                        echo '<input type="hidden" name="id" value="' . htmlspecialchars($fila['id_usuario']) . '">';
-                        if ($fila['activo'] == 1) {
-                            echo '<input type="hidden" name="estado" value="0">';
-                            echo '<button type="submit" class="btn-accion btn-inactivar" style="cursor: pointer;">Inactivar</button>';
-                        } else {
-                            echo '<input type="hidden" name="estado" value="1">';
-                            echo '<button type="submit" class="btn-accion btn-activar" style="cursor: pointer;">Activar</button>';
-                        }
-                        echo '</form>';
-                        echo '</td>';
-                        echo '</tr>';
-                    }
                     ?>
                 </tbody>
             </table>
