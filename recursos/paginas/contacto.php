@@ -26,9 +26,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$usuario) {
             $error = "No encontramos ninguna cuenta registrada con ese correo electrónico.";
         } else {
-            $sql_insert = "INSERT INTO consultas (id_usuario, motivo, mensaje) VALUES (?, ?, ?)";
+            $sql_insert = "INSERT INTO consultas (id_usuario, email, motivo, mensaje) VALUES (?, ?, ?, ?)";
             $stmt_insert = mysqli_prepare($conexion, $sql_insert);
-            mysqli_stmt_bind_param($stmt_insert, "iss", $usuario['id_usuario'], $motivo, $mensaje);
+            mysqli_stmt_bind_param($stmt_insert, "isss", $usuario['id_usuario'], $email, $motivo, $mensaje);
 
             if (mysqli_stmt_execute($stmt_insert)) {
                 $exito = "Tu consulta fue registrada correctamente.";
