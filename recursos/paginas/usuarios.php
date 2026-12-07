@@ -49,6 +49,16 @@ $resultado = mysqli_stmt_get_result($stmt);
     <main class="cuerpo">
         <div class="contenedor-tabla">
             <h2>Gestión de Usuarios</h2>
+
+            <?php
+                if (isset($_GET['msg'])) {
+                    if ($_GET['msg'] == 'error_auto_baja') {
+                        echo '<div class="alerta alerta-error">No puedes inactivar tu propia cuenta de administrador.</div>';
+                    } elseif ($_GET['msg'] == 'estado_actualizado') {
+                        echo '<div class="alerta alerta-exito">El estado del usuario se actualizó correctamente.</div>';
+                    }
+                }
+            ?>
             
             <table class="tabla-datos">
                 <thead>
