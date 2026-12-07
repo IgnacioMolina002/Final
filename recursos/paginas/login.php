@@ -32,16 +32,21 @@
             } else {
                 
                 if (password_verify($password, $password_bd)) {
-                    
+
+                    session_regenerate_id(true);
+
                     $_SESSION['usuario_id'] = $id_bd;
                     $_SESSION['usuario_nombre'] = $nombre_bd;
                     $_SESSION['usuario_admin'] = $admin_bd;
                 
                     if ($recordarme) {
                         setcookie("email_recordado", $email, time() + (86400 * 30), "/");
-                        setcookie("password_recordado", $password, time() + (86400 * 30), "/");
                     } else {
                         setcookie("email_recordado", "", time() - 3600, "/");
+                    }
+
+                    //para eliminar la cookie si quedo guardada 
+                    if (isset($_COOKIE['password_recordado'])) {
                         setcookie("password_recordado", "", time() - 3600, "/");
                     }
 
@@ -93,8 +98,7 @@
                 
                 <div class="campo-formulario">
                     <label for="password">Contraseña:</label>
-                    <input type="password" id="password" name="password" required
-                    value="<?php echo isset($_COOKIE['password_recordado']) ? htmlspecialchars($_COOKIE['password_recordado']) : ''; ?>">
+                    <input type="password" id="password" name="password" required>
                 </div>
 
                 <div class="campo-checkbox">
