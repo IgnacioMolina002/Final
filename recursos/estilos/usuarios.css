@@ -183,3 +183,13 @@ main.cuerpo {
     background-color: #5c636a;
 }
 
+.celda-mensaje {
+    max-width: 300px;
+    word-wrap: break-word;
+}
+
+.sin-datos {
+    text-align: center;
+    color: #cccccc;
+    padding: 20px 0;
+}

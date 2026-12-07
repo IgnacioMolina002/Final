@@ -12,6 +12,7 @@
         <?php 
         if (isset($_SESSION['usuario_id'])) {
             if (isset($_SESSION['usuario_admin']) && $_SESSION['usuario_admin'] == 1) {
+                echo '<a href="contactos.php">Contactos</a>';
                 echo '<a href="usuarios.php">Usuarios</a>';
             }
             echo '<a href="/SegundoParcial/recursos/paginas/catalogo.php">Catálogo</a>';
