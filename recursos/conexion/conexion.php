@@ -11,7 +11,7 @@ $baseDatos = "ifo_43073240_nuevatabla"; */
 $host = "localhost";
 $user = "root";
 $pass = "";
-$baseDatos = "tuAuto.com";
+$baseDatos = "tuauto.com";
 $puerto = "3306";
 
 $conexion = mysqli_connect($host,$user,$pass,$baseDatos,$puerto);
