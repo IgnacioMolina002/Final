@@ -139,7 +139,7 @@
                 </div>
 
                 <button type="submit" class="btn-enviar">Guardar Vehículo</button>
-                <a href="admin_vehiculos.php" class="enlace-volver">Volver al listado</a>
+                <a href="./adminVehiculos.php" class="enlace-volver">Volver al listado</a>
             </form>
         </section>
     </main>

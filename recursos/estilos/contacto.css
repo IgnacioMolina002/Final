@@ -109,3 +109,11 @@ main.cuerpo {
     color: #0f5132;
     border: 1px solid #badbcc;
 }
+
+.enlace-volver { 
+    text-align: center; 
+    color: #cccccc; 
+    text-decoration: none; 
+    font-size: 14px; 
+    margin-top: 5px; 
+}
