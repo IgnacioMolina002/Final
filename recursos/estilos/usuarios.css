@@ -193,3 +193,35 @@ main.cuerpo {
     color: #cccccc;
     padding: 20px 0;
 }
+
+.barra-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.form-categoria-rapida {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.form-categoria-rapida input {
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.miniatura-vehiculo {
+    width: 70px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #555;
+}
