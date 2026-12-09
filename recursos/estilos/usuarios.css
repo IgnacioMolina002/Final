@@ -231,3 +231,31 @@ main.cuerpo {
     margin: 20px 0; 
     color: #28a745; 
 }
+
+.etiqueta-estado {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.estado-pendiente {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.estado-confirmada {
+    background-color: #007BFF;
+    color: #ffffff;
+}
+
+.estado-realizada {
+    background-color: #28a745;
+    color: #ffffff;
+}
+
+.estado-cancelada {
+    background-color: #dc3545;
+    color: #ffffff;
+}

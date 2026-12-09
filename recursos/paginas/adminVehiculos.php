@@ -103,7 +103,7 @@ $resultado = mysqli_query($conexion, $sql);
 
                     echo '<td>';
                     echo '<div class="acciones-botones">';
-                    echo '<a href="vehiculo_form.php?id=' . htmlspecialchars($fila['id_vehiculo']) . '" class="btn-accion btn-hacer-admin">Editar</a>';
+                    echo '<a href="./formVehiculo.php?id=' . htmlspecialchars($fila['id_vehiculo']) . '" class="btn-accion btn-hacer-admin">Editar</a>';
                     echo '<form action="cambiarEstadoVehiculo.php" method="POST" class="form-accion">';
                     echo '<input type="hidden" name="id" value="' . htmlspecialchars($fila['id_vehiculo']) . '">';
                     if ($fila['activo'] == 1) {
