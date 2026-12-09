@@ -16,6 +16,7 @@
                 echo '<a href="contactos.php">Contactos</a>';
                 echo '<a href="usuarios.php">Usuarios</a>';
             }
+            echo '<a href="/SegundoParcial/recursos/paginas/miCita.php">Cita</a>';
             echo '<a href="/SegundoParcial/recursos/paginas/catalogo.php">Catálogo</a>';
             echo '<a href="/SegundoParcial/recursos/paginas/usuario.php">Usuario (' . htmlspecialchars($_SESSION['usuario_nombre']) . ')</a>';
             echo '<a href="/SegundoParcial/recursos/conexion/logout.php" class="boton-salir">Cerrar Sesión</a>';

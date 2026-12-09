@@ -225,3 +225,9 @@ main.cuerpo {
     border-radius: 5px;
     border: 1px solid #555;
 }
+
+.total-cita { 
+    text-align: right; 
+    margin: 20px 0; 
+    color: #28a745; 
+}

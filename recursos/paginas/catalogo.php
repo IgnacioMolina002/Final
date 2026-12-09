@@ -68,7 +68,7 @@
             <?php
             if (isset($_GET['msg'])) {
                 if ($_GET['msg'] == 'agregado') {
-                    echo '<div class="alerta alerta-exito">Vehículo agregado a tu lista de cita. <a href="mi_cita.php" class="enlace-alerta">Ver mi cita</a></div>';
+                    echo '<div class="alerta alerta-exito">Vehículo agregado a tu lista de cita. <a href="./miCita.php" class="enlace-alerta">Ver mi cita</a></div>';
                 } elseif ($_GET['msg'] == 'ya_en_cita') {
                     echo '<div class="alerta alerta-error">Ese vehículo ya está en tu lista de cita.</div>';
                 } elseif ($_GET['msg'] == 'sin_stock') {
