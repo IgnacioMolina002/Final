@@ -12,10 +12,10 @@
         <?php 
         if (isset($_SESSION['usuario_id'])) {
             if (isset($_SESSION['usuario_admin']) && $_SESSION['usuario_admin'] == 1) {
-                echo '<a href="adminVehiculos.php">Gestion Vehiculos</a>';
-                echo '<a href="contactos.php">Contactos</a>';
-                echo '<a href="usuarios.php">Usuarios</a>';
-                echo '<a href="adminCitas.php">Gestion Citas</a>';
+                echo '<a href="/Final/recursos/paginas/adminVehiculos.php">Gestion Vehiculos</a>';
+                echo '<a href="/Final/recursos/paginas/contactos.php">Contactos</a>';
+                echo '<a href="/Final/recursos/paginas/usuarios.php">Usuarios</a>';
+                echo '<a href="/Final/recursos/paginas/adminCitas.php">Gestion Citas</a>';
 
             }
             echo '<a href="/Final/recursos/paginas/misCitas.php">Mis citas</a>';
