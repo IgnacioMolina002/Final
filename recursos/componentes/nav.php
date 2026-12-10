@@ -15,6 +15,8 @@
                 echo '<a href="adminVehiculos.php">Gestion Vehiculos</a>';
                 echo '<a href="contactos.php">Contactos</a>';
                 echo '<a href="usuarios.php">Usuarios</a>';
+                echo '<a href="adminCitas.php">Gestion Citas</a>';
+
             }
             echo '<a href="/SegundoParcial/recursos/paginas/misCitas.php">Mis citas</a>';
             echo '<a href="/SegundoParcial/recursos/paginas/miCita.php">Cita</a>';

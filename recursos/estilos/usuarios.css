@@ -259,3 +259,27 @@ main.cuerpo {
     background-color: #dc3545;
     color: #ffffff;
 }
+
+.form-estado-cita {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin: 0;
+}
+
+.select-estado {
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+
+.texto-bloqueado {
+    color: #aaaaaa;
+    font-style: italic;
+    font-size: 13px;
+}
+
